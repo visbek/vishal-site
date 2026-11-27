@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { home } from "@/content/site";
+import { walks } from "@/content/site";
 
 // The public address of the site. Change it here if the domain ever changes.
 export const siteUrl = "https://www.vishalboring.com";
 
-export const defaultDescription = home.description;
+export const defaultDescription = walks.metaDescription;
 
 export const ogImages = [
   { url: "/vishal.jpg", width: 840, height: 1000, alt: "Vishal Thakur" },
@@ -33,13 +33,21 @@ export function pageMetadata(title: string, description: string, path: string): 
 }
 
 export const homeMetadata: Metadata = {
+  title: { absolute: walks.metaTitle },
+  description: walks.metaDescription,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Vishal Thakur",
-    title: "Vishal Thakur",
-    description: defaultDescription,
+    title: walks.metaTitle,
+    description: walks.metaDescription,
     url: "/",
     images: ogImages,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: walks.metaTitle,
+    description: walks.metaDescription,
+    images: ogImages.map((i) => i.url),
   },
 };

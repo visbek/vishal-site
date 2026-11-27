@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
 import Logo from "./Logo";
+import { getPosts } from "@/lib/posts";
 
 const pill =
   "items-center rounded-full bg-accent font-semibold text-white no-underline hover:text-white";
 
 export default function Header({ current }: { current?: string }) {
+  const hasPosts = getPosts().length > 0;
+  const items = nav.filter((item) => !("onlyWithPosts" in item && item.onlyWithPosts) || hasPosts);
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-6 gap-y-[10px] px-[18px] py-3 md:px-5 md:py-[14px]">
@@ -25,7 +28,7 @@ export default function Header({ current }: { current?: string }) {
           aria-label="Main"
           className="-mx-[18px] flex w-[calc(100%+36px)] gap-5 overflow-x-auto whitespace-nowrap px-[18px] text-sm md:mx-0 md:w-auto md:flex-wrap md:gap-x-[22px] md:gap-y-1 md:overflow-visible md:px-0 md:text-[15px]"
         >
-          {nav.map((item) => {
+          {items.map((item) => {
             const active = item.href === current;
             return (
               <Link

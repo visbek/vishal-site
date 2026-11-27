@@ -11,11 +11,13 @@ export const links = {
   boringMonkee: "https://boringmonkee.com",
 };
 
+// "Writing" only shows in the menu once content/blog has at least one post.
+// The /free-stuff page still works, it is just not in the menu.
 export const nav = [
-  { label: "My story", href: "/my-story" },
-  { label: "Free stuff", href: "/free-stuff" },
-  { label: "How I work", href: "/how-i-work" },
-  { label: "Writing", href: "/writing" },
+  { label: "Walks", href: "/" },
+  { label: "Work", href: "/how-i-work" },
+  { label: "Story", href: "/my-story" },
+  { label: "Writing", href: "/writing", onlyWithPosts: true },
 ];
 
 export const site = {
@@ -33,17 +35,134 @@ export const contact = {
   instagram: "Instagram",
 };
 
+/* ------------------------------ FOUNDER WALKS ------------------------------ */
+/* This is the homepage. Sections with empty values ("" or []) stay hidden.    */
+
+export type ProofItem = {
+  title: string;
+  line: string;
+  link?: string; // full web address, e.g. "https://..."
+  image?: string; // a file in /public, e.g. "/proof/client-name.jpg"
+  quote?: string;
+  show: boolean; // only items with show: true appear on the site
+};
+
+export const walks = {
+  metaTitle: "Founder Walks in Indiranagar, Bengaluru | Vishal Thakur",
+  metaDescription:
+    "Book an hour-long, in-person founder walk with Vishal Thakur in Indiranagar. Bring your business problem. Coffee is on him.",
+
+  // Booking link (for example a Calendly page). Leave "" and the
+  // "Book a walk" buttons scroll to the contact block instead.
+  bookingUrl: "",
+  bookButton: "Book a walk",
+
+  // 1. Hero
+  tag: "FOUNDER WALKS · INDIRANAGAR, BENGALURU",
+  title: "Walk with me. Tell me what's stuck in your business.",
+  sub: "I've started 4 companies. Spend an hour with me in Indiranagar. We walk, we talk through your problem, and we finish with a coffee. Coffee is on me.",
+  note: "In person only. A few slots every week.",
+  // Hero photo: put the file in /public and write its path, e.g. "/walk.jpg".
+  // Leave "" to show no photo.
+  photo: "",
+  photoAlt: "Vishal Thakur",
+
+  // 2. Proof strip. Each stat shows "value" big and "label" under it.
+  // Confirm "revenue" vs "ARR" before changing the wording of the Boring Monkee stat.
+  statsLabel: "In numbers",
+  stats: [
+    { value: "4", label: "companies started" },
+    { value: "8 years", label: "of jobs and building" },
+    { value: "Close to $100K", label: "revenue in year 3 of Boring Monkee" },
+    { value: "$4–5M", label: "sales pipeline built for clients in 3 years" },
+  ],
+
+  // 3. Topics
+  topicsHeading: "What we can talk about",
+  topics: [
+    "Getting your first customers",
+    "Sales",
+    "Go-to-market",
+    "Growth and marketing",
+    "Building a team",
+    "Deciding what to do next",
+  ],
+
+  // 4. Steps
+  stepsHeading: "What happens in the hour",
+  steps: [
+    "Before: you send me your problem in 3 lines.",
+    "We walk around Indiranagar for about 20 minutes. You tell me everything.",
+    "We sit down with coffee. I tell you what I would do, in plain words.",
+    "You leave with 3 clear next steps.",
+  ],
+
+  // 5. What I won't do
+  wontHeading: "What I won't do",
+  wont: "I won't promise to fix your business in an hour. You get a fresh view, honest feedback and clear next steps.",
+
+  // 6. Who it's for
+  forHeading: "Who this is for",
+  forList: [
+    "Founders with something live or close to launch",
+    "Stuck on customers, sales or growth",
+    "Want an honest opinion",
+  ],
+  notForHeading: "Who this is not for",
+  notForList: [
+    "Looking for investors or funding intros",
+    "Want someone to do the work for you",
+    "Want a free pitch for my agency",
+  ],
+
+  // 7. What I've built. Each line links to the Story page.
+  // Vishal to confirm these are the 4 companies.
+  builtHeading: "What I've built",
+  built: [
+    { name: "Boring Monkee", line: "Content and growth agency" },
+    { name: "Sparrwo", line: "AI visibility, for brands that want to show up in AI search" },
+    { name: "Healthshala", line: "Health blog that reached about 17K visits a month in 2019–20" },
+    { name: "Jivit", line: "Eco-friendly home cleaning liquid, ran it for a year" },
+  ],
+  builtLink: "Read the full story, including what didn't work →",
+
+  // 8. Work and proof. Hidden until at least one item has show: true (or video is set).
+  // Only add a client after they give permission.
+  proofHeading: "Work and proof",
+  proof: [] as ProofItem[],
+  // Link to the Sparrwo video. Leave "" to hide it.
+  video: "",
+  videoLabel: "Watch the Sparrwo video →",
+
+  // 9. Safety and practical
+  practicalHeading: "Where we meet",
+  practical:
+    "We meet at a public cafe in Indiranagar. I share the exact place when you book. Walks are in person only, no online sessions.",
+
+  // 10. Price and guarantee. Each one shows only if it is not "".
+  priceHeading: "Price",
+  price: "",
+  guaranteeHeading: "Guarantee",
+  guarantee: "",
+
+  // 11. FAQ
+  faqHeading: "Questions",
+  faq: [
+    { q: "Is it online?", a: "No. In person only." },
+    { q: "How long is it?", a: "About an hour, including the coffee." },
+    { q: "What should I bring?", a: "Your problem in 3 lines, and your numbers if you have them." },
+  ],
+};
+
 /* ---------------------------------- HOME ---------------------------------- */
+/* Old homepage, no longer shown. Kept so no text is lost.                     */
 
 export const home = {
   description:
     "Vishal Thakur from Bengaluru. Building Sparrwo and Boring Monkee. Fired a few times, two startups closed, still going. The good and the bad, all here.",
   badge: "CURRENTLY BUILDING SPARRWO & BORING MONKEE",
   title: "Hi, I'm Vishal.",
-  intro: [
-    "I love building things, taking risks and travelling. I enjoy long walks, good food and reading books.",
-    "I've been fired 3–4 times, closed two startups and lost big clients. I'm still here, still building. It's all on this site, the good and the bad, in case it helps you.",
-  ],
+  // The intro paragraphs moved to story.about (top of the Story page).
   photoAlt: "Vishal Thakur",
   buildingHeading: "RIGHT NOW I'M BUILDING",
   building: [
@@ -108,6 +227,11 @@ export const story = {
   eyebrow: "01 / MY STORY",
   title: "My story, year by year.",
   intro: "Tap a year to see what I built, what broke, and what I learned.",
+  // Shown at the top of the Story page (this used to be the home page intro)
+  about: [
+    "I love building things, taking risks and travelling. I enjoy long walks, good food and reading books.",
+    "I've been fired 3–4 times, closed two startups and lost big clients. I'm still here, still building. It's all on this site, the good and the bad, in case it helps you.",
+  ],
   railLabel: "Pick a version",
   panelLabel: "Selected version",
   chapterWord: "CHAPTER",
@@ -227,9 +351,9 @@ export const freeStuff = {
   },
   guidesHeading: "Free guides",
   guidesLabel: "Free guides",
-  // The guides are not written yet, so cards show this label and are not clickable.
-  // When a guide is ready: add  href: "https://link-to-the-guide"  to it, and
-  // set the site to show "Get it free →" (ask Claude to flip that switch).
+  // The guides are not written yet, so the section is hidden (showGuides: false).
+  // When the PDFs are ready, add a link to each guide and set showGuides to true.
+  showGuides: false,
   comingSoon: "Coming soon",
   guides: [
     {
@@ -375,7 +499,8 @@ export const freeStuff = {
         d: "Phones for shooting and work.",
       },
       {
-        parts: [{ t: "Kreo", href: "https://kreoworld.in" }],
+        // Kreo link removed (the address was a guess). Re-add once the real site is confirmed.
+        parts: ["Kreo"],
         d: "Lights and gear for videos.",
       },
       {
@@ -383,9 +508,7 @@ export const freeStuff = {
           { t: "DJI", href: "https://www.dji.com" },
           ", ",
           { t: "Boya", href: "https://www.boyamic.com" },
-          ", ",
-          { t: "Kreo", href: "https://kreoworld.in" },
-          " mics",
+          ", Kreo mics", // Kreo link removed, see note above
         ],
         d: "Clean audio for videos.",
       },

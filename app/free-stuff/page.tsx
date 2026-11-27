@@ -33,26 +33,28 @@ export default function FreeStuff() {
         </a>
       </section>
 
-      <section aria-label={c.guidesLabel} className="flex flex-col gap-[10px] md:gap-4">
-        <h2 className="m-0 text-[22px] font-extrabold md:text-[28px] md:tracking-[-0.02em]">{c.guidesHeading}</h2>
-        <ul className="m-0 grid list-none gap-[10px] p-0 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-[14px]">
-          {c.guides.map((g) => (
-            <li
-              key={g.title}
-              className="flex min-h-[200px] flex-col gap-3 rounded-[22px] border border-line p-6"
-            >
-              <span className="self-start rounded-full bg-tint px-[10px] py-[5px] text-[11px] font-bold tracking-[0.06em] text-accent">
-                {g.kind}
-              </span>
-              <span className="text-[21px] font-bold leading-[1.25]">{g.title}</span>
-              <span className="flex-auto text-[15px] leading-[1.5] text-body">{g.text}</span>
-              <span className="self-start rounded-full bg-chip px-3 py-[5px] text-xs font-semibold text-body">
-                {c.comingSoon}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {c.showGuides && (
+        <section aria-label={c.guidesLabel} className="flex flex-col gap-[10px] md:gap-4">
+          <h2 className="m-0 text-[22px] font-extrabold md:text-[28px] md:tracking-[-0.02em]">{c.guidesHeading}</h2>
+          <ul className="m-0 grid list-none gap-[10px] p-0 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-[14px]">
+            {c.guides.map((g) => (
+              <li
+                key={g.title}
+                className="flex min-h-[200px] flex-col gap-3 rounded-[22px] border border-line p-6"
+              >
+                <span className="self-start rounded-full bg-tint px-[10px] py-[5px] text-[11px] font-bold tracking-[0.06em] text-accent">
+                  {g.kind}
+                </span>
+                <span className="text-[21px] font-bold leading-[1.25]">{g.title}</span>
+                <span className="flex-auto text-[15px] leading-[1.5] text-body">{g.text}</span>
+                <span className="self-start rounded-full bg-chip px-3 py-[5px] text-xs font-semibold text-body">
+                  {c.comingSoon}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <ToolsExplorer />
     </SubPage>
