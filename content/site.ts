@@ -50,18 +50,18 @@ export type ProofItem = {
 export const walks = {
   metaTitle: "Founder Walks in Indiranagar, Bengaluru | Vishal Thakur",
   metaDescription:
-    "Book an hour-long, in-person founder walk with Vishal Thakur in Indiranagar. Bring your business problem. Coffee is on him.",
+    "Apply for a one-to-one founder walk with Vishal Thakur in Indiranagar. Walk, talk through your biggest growth problem, and get a written roadmap within 48 hours. Coffee is on him.",
 
-  // Booking link (for example a Calendly page). Leave "" and the
-  // "Book a walk" buttons scroll to the contact block instead.
+  // Put the Google Form link here.
+  // Leave "" and the buttons scroll to the contact block instead.
   bookingUrl: "",
-  bookButton: "Book a walk",
+  bookButton: "Apply for a walk",
 
   // 1. Hero
   tag: "FOUNDER WALKS · INDIRANAGAR, BENGALURU",
   title: "Walk with me. Tell me what's stuck in your business.",
-  sub: "I've started 4 companies. Spend an hour with me in Indiranagar. We walk, we talk through your problem, and we finish with a coffee. Coffee is on me.",
-  note: "In person only. A few slots every week.",
+  sub: "I've started 4 companies. Spend an hour with me in Indiranagar. We walk, we talk through the one problem holding your business back, and we finish with a coffee. Coffee is on me. You also get a short written roadmap afterwards.",
+  note: "In person only. I read every application myself.",
   // Hero photo: put the file in /public and write its path, e.g. "/walk.jpg".
   // Leave "" to show no photo.
   photo: "",
@@ -91,11 +91,23 @@ export const walks = {
   // 4. Steps
   stepsHeading: "What happens in the hour",
   steps: [
-    "Before: you send me your problem in 3 lines.",
-    "We walk around Indiranagar for about 20 minutes. You tell me everything.",
-    "We sit down with coffee. I tell you what I would do, in plain words.",
-    "You leave with 3 clear next steps.",
+    "Before: you answer 3 short questions and share your website and numbers.",
+    "We meet at a cafe, get coffee and walk for about 20 to 30 minutes. You tell me everything.",
+    "We sit down. We pick your biggest bottleneck and I challenge your assumptions.",
+    "Within 48 hours you get a short roadmap as a PDF.",
   ],
+
+  // 4b. What you get after. Hidden if roadmap is [].
+  roadmapHeading: "What you get after",
+  roadmap: [
+    "Your situation and the key challenge",
+    "What I noticed",
+    "3 to 5 priorities",
+    "A 30-day plan, week by week",
+    "Numbers to track",
+  ],
+  roadmapNote:
+    "It's 2 to 4 pages, specific to your business. I mark what I observed and what still needs checking.",
 
   // 5. What I won't do
   wontHeading: "What I won't do",
@@ -104,15 +116,16 @@ export const walks = {
   // 6. Who it's for
   forHeading: "Who this is for",
   forList: [
-    "Founders with something live or close to launch",
-    "Stuck on customers, sales or growth",
-    "Want an honest opinion",
+    "Founders who already have paying customers or revenue",
+    "Stuck on the next stage of growth",
+    "Want an honest outside view and will act on it",
   ],
   notForHeading: "Who this is not for",
   notForList: [
+    "Idea-stage and looking for validation",
     "Looking for investors or funding intros",
     "Want someone to do the work for you",
-    "Want a free pitch for my agency",
+    "Expecting guaranteed results",
   ],
 
   // 7. What I've built. Each line links to the Story page.
@@ -139,10 +152,21 @@ export const walks = {
   practical:
     "We meet at a public cafe in Indiranagar. I share the exact place when you book. Walks are in person only, no online sessions.",
 
+  // 9b. Booking and cancellation. Hidden if policy is [].
+  policyHeading: "Booking and cancellation",
+  policy: [
+    "You pay in full once I confirm your booking.",
+    "You can reschedule once with 24 hours' notice.",
+    "Late cancellations and no-shows are not refunded.",
+    "Our conversation is private and not recorded.",
+    "Coffee is on me.",
+  ],
+
   // 10. Price and guarantee. Each one shows only if it is not "".
   priceHeading: "Price",
   price: "",
   guaranteeHeading: "Guarantee",
+  // For the first five sessions: If it wasn't useful, I'll refund you.
   guarantee: "",
 
   // 11. FAQ

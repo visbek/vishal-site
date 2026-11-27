@@ -126,6 +126,34 @@ export default function HomePage() {
           </ol>
         </section>
 
+        {/* 4b. What you get after (hidden if empty) */}
+        {walks.roadmap.length > 0 && (
+          <section
+            aria-label={walks.roadmapHeading}
+            className="flex flex-col gap-4 rounded-[22px] border border-line bg-soft px-5 py-6 md:rounded-[28px] md:px-8 md:py-8"
+          >
+            <SectionHeading>{walks.roadmapHeading}</SectionHeading>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0 md:grid md:grid-cols-2 md:gap-x-8">
+              {walks.roadmap.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-[15px] leading-[1.5] md:text-base">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-full bg-good-bg text-[13px] font-bold text-good-fg"
+                  >
+                    ✓
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            {filled(walks.roadmapNote) && (
+              <p className="m-0 text-[15px] leading-[1.55] text-body md:max-w-[760px] md:text-base">
+                {walks.roadmapNote}
+              </p>
+            )}
+          </section>
+        )}
+
         {/* 5. What I won't do */}
         <section
           aria-label={walks.wontHeading}
@@ -242,6 +270,23 @@ export default function HomePage() {
           <SectionHeading>{walks.practicalHeading}</SectionHeading>
           <p className="m-0 text-[17px] leading-[1.55] text-body md:max-w-[760px] md:text-lg">{walks.practical}</p>
         </section>
+
+        {/* 9b. Booking and cancellation (hidden if empty) */}
+        {walks.policy.length > 0 && (
+          <section aria-label={walks.policyHeading} className="flex flex-col gap-4">
+            <SectionHeading>{walks.policyHeading}</SectionHeading>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {walks.policy.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-[14px] border border-line bg-white px-4 py-[14px] text-[15px] leading-[1.5] md:rounded-2xl md:px-[18px] md:py-4 md:text-base"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* 10. Price and guarantee (hidden until filled in) */}
         {showPrice && (
