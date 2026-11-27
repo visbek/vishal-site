@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
 import Logo from "./Logo";
-import { getPosts } from "@/lib/posts";
+import { getRealPosts } from "@/lib/posts";
 
 const pill =
   "items-center rounded-full bg-accent font-semibold text-white no-underline hover:text-white";
 
 export default function Header({ current }: { current?: string }) {
-  const hasPosts = getPosts().length > 0;
+  const hasPosts = getRealPosts().length > 0;
   const items = nav.filter((item) => !("onlyWithPosts" in item && item.onlyWithPosts) || hasPosts);
   return (
     <header className="border-b border-line">
