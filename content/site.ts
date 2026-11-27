@@ -340,7 +340,7 @@ export const freeStuff = {
   eyebrow: "02 / FREE STUFF",
   title: "Free stuff. Take it.",
   intro:
-    "Everything I learned from 5 companies, 7–8 jobs, solo trips and volunteering. Free.",
+    "Everything I learned from 4 companies, 7–8 jobs, solo trips and volunteering. Free.",
   scanner: {
     label: "Free AI scanner",
     badge: "FREE TOOL",
