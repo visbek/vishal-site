@@ -11,13 +11,13 @@ export const links = {
   boringMonkee: "https://boringmonkee.com",
 };
 
-// "Writing" only shows in the menu once content/blog has at least one post.
+// "Writing" only shows in the menu once content/posts has at least one real post.
 // The /free-stuff page still works, it is just not in the menu.
 export const nav = [
   { label: "Walks", href: "/" },
   { label: "Work", href: "/how-i-work" },
   { label: "Story", href: "/my-story" },
-  { label: "Writing", href: "/writing", onlyWithPosts: true },
+  { label: "Writing", href: "/blog", onlyWithPosts: true },
 ];
 
 export const site = {
@@ -35,327 +35,710 @@ export const contact = {
   instagram: "Instagram",
 };
 
-/* ------------------------------ FOUNDER WALKS ------------------------------ */
-/* This is the homepage. Sections with empty values ("" or []) stay hidden.    */
+/* --------------------------------- PHOTOS --------------------------------- */
+/* width and height are the real pixel size of the file in public/images.      */
+/* ratio is the shape it is cropped to on the page. flex controls how wide it  */
+/* sits in a row of photos. caption is optional.                               */
 
-export type ProofItem = {
-  title: string;
-  line: string;
-  link?: string; // full web address, e.g. "https://..."
-  image?: string; // a file in /public, e.g. "/proof/client-name.jpg"
-  quote?: string;
-  show: boolean; // only items with show: true appear on the site
+export type Photo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  ratio: string;
+  position?: string;
+  flex?: string;
+  caption?: string;
 };
+
+/* ------------------------------ FOUNDER WALKS ------------------------------ */
+/* This is the homepage.                                                       */
 
 export const walks = {
-  metaTitle: "Founder Walks in Indiranagar, Bengaluru | Vishal Thakur",
+  metaTitle: "Founder Walks · Indiranagar, Bengaluru | Vishal Thakur",
   metaDescription:
-    "Apply for a one-to-one founder walk with Vishal Thakur in Indiranagar. Walk, talk through your biggest growth problem, and get a written roadmap within 48 hours. Coffee is on him.",
+    "Your business has customers and revenue, but something won't budge. Walk through Indiranagar with a four-time founder for an hour and find out what it is.",
 
-  // Put the Google Form link here.
-  // Leave "" and the buttons scroll to the contact block instead.
-  bookingUrl: "",
-  bookButton: "Apply for a walk",
+  // TODO: paste my Google Form link here
+  applyUrl: "https://forms.gle/REPLACE_ME",
+  applyButton: "Tell me what's stuck",
 
-  // 1. Hero
-  tag: "FOUNDER WALKS · INDIRANAGAR, BENGALURU",
-  title: "Walk with me. Tell me what's stuck in your business.",
-  sub: "I've started 4 companies. Spend an hour with me in Indiranagar. We walk, we talk through the one problem holding your business back, and we finish with a coffee. Coffee is on me. You also get a short written roadmap afterwards.",
-  note: "In person only. I read every application myself.",
-  // Hero photo: put the file in /public and write its path, e.g. "/walk.jpg".
-  // Leave "" to show no photo.
-  photo: "",
-  photoAlt: "Vishal Thakur",
+  hero: {
+    tag: "FOUNDER WALKS · INDIRANAGAR, BENGALURU",
+    titleStart: "The honest hour your team ",
+    titleEm: "can't",
+    titleEnd: " give you.",
+    sub: "Your business has customers and revenue, but something won't budge. Walk through Indiranagar with a four-time founder for an hour and find out what it is. The coffee's on me. The plan, in writing, is yours to keep.",
+    note: "Two minutes to apply. You pay nothing until I've said yes.",
+    photo: {
+      src: "/images/hero-smile.jpg",
+      alt: "Vishal Thakur, smiling",
+      width: 1050,
+      height: 1400,
+      ratio: "4/5",
+      position: "center 30%",
+    } as Photo,
+    photoCaption: "Vishal Thakur · Bengaluru",
+  },
 
-  // 2. Proof strip. Each stat shows "value" big and "label" under it.
-  // Confirm "revenue" vs "ARR" before changing the wording of the Boring Monkee stat.
-  statsLabel: "In numbers",
+  statsLabel: "The record",
   stats: [
-    { value: "4", label: "companies started" },
-    { value: "8 years", label: "of jobs and building" },
-    { value: "Close to $100K", label: "revenue in year 3 of Boring Monkee" },
-    { value: "$4–5M", label: "sales pipeline built for clients in 3 years" },
+    { value: "4× founder", label: "8+ years building, selling and growing businesses" },
+    { value: "Close to $100K", label: "in revenue by year three of my agency, Boring Monkee" },
+    { value: "$4–5M", label: "in sales pipeline generated for clients over three years" },
+    { value: "3 clients", label: "won from a single video for Sparrwo, my newest AI startup" },
   ],
 
-  // 3. Topics
-  topicsHeading: "What we can talk about",
-  topics: [
-    "Getting your first customers",
-    "Sales",
-    "Go-to-market",
-    "Growth and marketing",
-    "Building a team",
-    "Deciding what to do next",
-  ],
+  problem: {
+    label: "The problem",
+    tag: "THE PROBLEM",
+    title: "Everyone around you has a reason to be polite.",
+    paragraphs: [
+      "Your team works for you. Your investors have money in you. Your friends like you. So when you ask what's wrong with the business, you get the answer that's easiest to say.",
+      "Meanwhile the revenue is real and the growth isn't what you planned. Every channel works a little. None of them works well. And every playbook you read sounds right for somebody else's company.",
+    ],
+    pull: "I've sat where you're sitting, more than once. I'll tell you what I see.",
+  },
 
-  // 4. Steps
-  stepsHeading: "What happens in the hour",
-  steps: [
-    "Before: you answer 3 short questions and share your website and numbers.",
-    "We meet at a cafe, get coffee and walk for about 20 to 30 minutes. You tell me everything.",
-    "We sit down. We pick your biggest bottleneck and I challenge your assumptions.",
-    "Within 48 hours you get a short roadmap as a PDF.",
-  ],
-
-  // 4b. What you get after. Hidden if roadmap is [].
-  roadmapHeading: "What you get after",
-  roadmap: [
-    "Your situation and the key challenge",
-    "What I noticed",
-    "3 to 5 priorities",
-    "A 30-day plan, week by week",
-    "Numbers to track",
-  ],
-  roadmapNote:
-    "It's 2 to 4 pages, specific to your business. I mark what I observed and what still needs checking.",
-
-  // 5. What I won't do
-  wontHeading: "What I won't do",
-  wont: "I won't promise to fix your business in an hour. You get a fresh view, honest feedback and clear next steps.",
-
-  // 6. Who it's for
-  forHeading: "Who this is for",
-  forList: [
-    "Founders who already have paying customers or revenue",
-    "Stuck on the next stage of growth",
-    "Want an honest outside view and will act on it",
-  ],
-  notForHeading: "Who this is not for",
-  notForList: [
-    "Idea-stage and looking for validation",
-    "Looking for investors or funding intros",
-    "Want someone to do the work for you",
-    "Expecting guaranteed results",
-  ],
-
-  // 7. What I've built. Each line links to the Story page.
-  // Vishal to confirm these are the 4 companies.
-  builtHeading: "What I've built",
-  built: [
-    { name: "Boring Monkee", line: "Content and growth agency" },
-    { name: "Sparrwo", line: "AI visibility, for brands that want to show up in AI search" },
-    { name: "Healthshala", line: "Health blog that reached about 17K visits a month in 2019–20" },
-    { name: "Jivit", line: "Eco-friendly home cleaning liquid, ran it for a year" },
-  ],
-  builtLink: "Read the full story, including what didn't work →",
-
-  // 8. Work and proof. Hidden until at least one item has show: true (or video is set).
-  // Only add a client after they give permission.
-  proofHeading: "Work and proof",
-  proof: [] as ProofItem[],
-  // Link to the Sparrwo video. Leave "" to hide it.
-  video: "",
-  videoLabel: "Watch the Sparrwo video →",
-
-  // 9. Safety and practical
-  practicalHeading: "Where we meet",
-  practical:
-    "We meet at a public cafe in Indiranagar. I share the exact place when you book. Walks are in person only, no online sessions.",
-
-  // 9b. Booking and cancellation. Hidden if policy is [].
-  policyHeading: "Booking and cancellation",
-  policy: [
-    "You pay in full once I confirm your booking.",
-    "You can reschedule once with 24 hours' notice.",
-    "Late cancellations and no-shows are not refunded.",
-    "Our conversation is private and not recorded.",
-    "Coffee is on me.",
-  ],
-
-  // 10. Price and guarantee. Each one shows only if it is not "".
-  priceHeading: "Price",
-  price: "",
-  guaranteeHeading: "Guarantee",
-  // For the first five sessions: If it wasn't useful, I'll refund you.
-  guarantee: "",
-
-  // 11. FAQ
-  faqHeading: "Questions",
-  faq: [
-    { q: "Is it online?", a: "No. In person only." },
-    { q: "How long is it?", a: "About an hour, including the coffee." },
-    {
-      q: "What should I bring?",
-      a: "Nothing special. Just answer the 3 questions on the form and share your website and numbers if you have them.",
+  who: {
+    label: "Who you would walk with",
+    tag: "WHO YOU'D BE WALKING WITH",
+    title: "Who you'd be walking with.",
+    paragraphs: [
+      "I'm Vishal Thakur. I've started four companies, and I've spent more than eight years in sales, go-to-market, growth and marketing, first in jobs, then in my own businesses.",
+      "Some of it didn't work. I've lost clients I wanted to keep. It's all on my story page, wins and losses.",
+    ],
+    video: {
+      src: "/images/sparrwo-reel.mp4",
+      poster: "/images/sparrwo-reel-poster.jpg",
+      caption: "3 clients won from a single video for Sparrwo, my newest AI startup.",
     },
-  ],
+    quotes: [
+      {
+        text: "“He is thoughtful, creative, easy to work with, and always focused on delivering value. I would confidently recommend Vishal to any business looking to build a stronger brand and grow through effective marketing.”",
+        by: "Ankit Sharma, Founder & CEO, Shoal AI (previously Trustopay) · LinkedIn recommendation, July 2026",
+        size: "large",
+      },
+      {
+        text: "“I remember a time during pandemic where most of our team members were on sick leave and Vishal took it entirely on himself to complete all pending actions of the team, to avoid any lag in deliverables.”",
+        by: "Tanvir Singh, AI Product Marketing Manager, Oliv.ai · managed Vishal directly · LinkedIn recommendation, February 2022",
+        size: "small",
+      },
+    ],
+    clientsTag: "BUSINESSES I'VE WORKED WITH",
+    clients: [
+      "reliablerobots.ca",
+      "build3.org",
+      "franchisetoworld.com",
+      "eco365.co.in",
+      "renewcred.com",
+      "drbest.in",
+      "goodlives.in",
+      "letsziti.com",
+    ],
+    storyLink: "Read my full story, including what didn't work →",
+  },
+
+  behind: {
+    label: "Behind the scenes",
+    tag: "BEHIND THE SCENES",
+    title: "The work behind the record.",
+    intro: "Eight years of building, selling and starting over. A few frames from the work.",
+    photos: [
+      {
+        src: "/images/founders-lawn.jpg",
+        alt: "A group of founders posing on a lawn",
+        width: 1400,
+        height: 936,
+        ratio: "4/3",
+        flex: "2 1 360px",
+        caption: "All the founders, relaxing after pitching day.",
+      },
+      {
+        src: "/images/first-days-poster.jpg",
+        alt: "Vishal at a desk with a laptop and a Boring Monkee poster",
+        width: 647,
+        height: 1400,
+        ratio: "3/4",
+        flex: "1 1 200px",
+        caption: "The first days of Boring Monkee, from my village in Punjab.",
+      },
+      {
+        src: "/images/pitching-goa.jpg",
+        alt: "Pitching to investors in Goa",
+        width: 1400,
+        height: 1400,
+        ratio: "1/1",
+        flex: "1 1 200px",
+        caption: "Pitching to investors in Goa.",
+      },
+      {
+        src: "/images/expo.jpg",
+        alt: "Talking with people at an expo booth",
+        width: 768,
+        height: 1024,
+        ratio: "1/1",
+        flex: "1 1 200px",
+        caption: "The expo where Reliance and Mirage Cinemas came in.",
+      },
+    ] as Photo[],
+  },
+
+  how: {
+    label: "How it works",
+    tag: "THE ROUTE",
+    title: "Why we walk.",
+    intro: "I do this on foot because I think people talk differently when they aren't sitting across a table. There's no deck to present and nobody to impress.",
+    steps: [
+      {
+        title: "You tell me what's stuck",
+        text: "Three questions, a couple of minutes. I read them before I say yes, and if I'm the wrong person, I'll tell you straight.",
+      },
+      {
+        title: "We meet for coffee",
+        text: "A public cafe in Indiranagar. I'm buying. No laptops.",
+      },
+      {
+        title: "We walk",
+        text: "About an hour on one problem. Sometimes the one you came with isn't the real one. We'll find out, and I'll push back on what you assume.",
+      },
+      {
+        title: "You get it in writing",
+        text: "Within 48 hours, a short plan lands in your inbox.",
+      },
+    ],
+  },
+
+  plan: {
+    label: "What you get in writing",
+    tag: "WHAT YOU TAKE HOME",
+    title: "What you get in writing.",
+    intro: "Two to four pages, written for your business and nobody else's. I keep what I saw apart from what I'm guessing, so you know what to check before you act.",
+    items: [
+      "Where your business stands, and the real problem",
+      "What I noticed",
+      "Three to five priorities, in order",
+      "A 30-day plan, week by week",
+      "The numbers to watch",
+    ],
+    pull: "By the end of the week, you'll know what to do first.",
+  },
+
+  price: {
+    label: "Price and limits",
+    tag: "THE PRICE",
+    title: "What it costs, and what it can't do.",
+    rows: [
+      { item: "The walk", detail: "about an hour" },
+      { item: "The coffee", detail: "on me" },
+      { item: "The written plan", detail: "within 48 hours" },
+    ],
+    totalLabel: "ONE WALK",
+    amount: "₹8,999",
+    refund: "If the walk doesn't happen, you get a full refund.",
+    paragraphs: [
+      "I charge because free advice gets a polite nod and a forgotten week. Once you've paid, you turn up with a real problem, and I turn up having read about it.",
+      "What I can't do is promise growth. Nobody honest can. I can help you see the problem clearly, decide what to fix first, and leave you with a 30-day plan.",
+    ],
+  },
+
+  forWho: {
+    label: "Who it is for",
+    tag: "WHO IT'S FOR",
+    title: "Who it's for.",
+    paragraphs: [
+      "Founders who already have customers and revenue, want to grow, and will act on what they hear.",
+      "If you're still at the idea stage, looking for investors, or hoping someone else will do the work, this isn't the right hour for you.",
+    ],
+  },
 };
 
-/* ---------------------------------- HOME ---------------------------------- */
-/* Old homepage, no longer shown. Kept so no text is lost.                     */
+/* ------------------------- SHARED: APPLY BAND, NEWSLETTER, FOOTER ------------------------- */
 
-export const home = {
-  description:
-    "Vishal Thakur from Bengaluru. Building Sparrwo and Boring Monkee. Fired a few times, two startups closed, still going. The good and the bad, all here.",
-  badge: "CURRENTLY BUILDING SPARRWO & BORING MONKEE",
-  title: "Hi, I'm Vishal.",
-  // The intro paragraphs moved to story.about (top of the Story page).
-  photoAlt: "Vishal Thakur",
-  buildingHeading: "RIGHT NOW I'M BUILDING",
-  building: [
-    {
-      name: "Sparrwo",
-      text: "Helps B2B and professional service businesses show up on ChatGPT, Gemini, Claude and Perplexity.",
-      cta: "sparrwo.com →",
-      href: links.sparrwo,
-    },
-    {
-      name: "Boring Monkee",
-      text: "A content marketing and distribution agency for B2B brands.",
-      cta: "boringmonkee.com →",
-      href: links.boringMonkee,
-    },
-  ],
-  doors: [
-    {
-      label: "01 / MY STORY",
-      title: "My story, year by year.",
-      text: "What I built, what broke, what I learned.",
-      href: "/my-story",
-    },
-    {
-      label: "02 / FREE STUFF",
-      title: "Free stuff you can use today.",
-      text: "Free guides, a free AI scanner, and the tools I pay for.",
-      href: "/free-stuff",
-    },
-    {
-      label: "03 / HOW I WORK",
-      title: "How I work.",
-      text: "My rules, what I want, and what I don't.",
-      href: "/how-i-work",
-    },
-    {
-      label: "04 / WRITING",
-      title: "Things I write.",
-      text: "Blogs and quick thoughts.",
-      href: "/writing",
-    },
-  ],
-  doorCta: "Open →",
+export const applyBand = {
+  label: "Apply",
+  title: "Tell me what's stuck.",
+  sub: "Answer three questions. It takes about two minutes. You'll hear back from me, not a form.",
+  note: "You pay nothing until I've said yes. If the walk doesn't happen, you get a full refund.",
+};
+
+export const newsletter = {
+  label: "Newsletter",
+  title: "What 8 years of growing businesses taught me.",
+  sub: "The real numbers, the playbooks and the mistakes, from my agency, my startups and my clients' growth. No theory, no fluff.",
+  placeholder: "you@company.com",
+  inputLabel: "Email address",
+  button: "Subscribe",
+  // Short messages shown under the form after someone presses Subscribe
+  success: "You're subscribed. Check your inbox.",
+  invalid: "Please enter a valid email address.",
+  notReady: "The newsletter isn't set up yet. Please try again soon.",
+  busy: "Too many tries. Please wait a minute and try again.",
+  error: "Something went wrong. Please try again.",
+};
+
+export const footer = {
+  copyright: "© 2026 Vishal Thakur · Bengaluru, India",
+  storyLink: "My story",
+  homeLink: "Home",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  email: "Email",
 };
 
 /* -------------------------------- MY STORY -------------------------------- */
 
-export type Chapter = {
-  year: string;
-  years: string;
+export type StorySection = {
+  label: string;
+  tag: string;
   title: string;
-  built: string;
-  broke: string;
-  learned: string;
-  // Optional: replaces the heading "WHAT I BUILT" on the first card
-  builtLabel?: string;
-  // The latest chapter shows two cards ("building" and "next") instead of three
-  current?: boolean;
+  paragraphs: (string | { before: string; link: { text: string; href: string }; after: string })[];
+  pull?: string;
+  failures?: { name: string; text: string }[];
+  afterList?: string;
+  galleries?: { maxWidth: number; photos: Photo[] }[];
+  last?: boolean;
 };
 
-export const story = {
-  eyebrow: "01 / MY STORY",
-  title: "My story, year by year.",
-  intro: "Tap a year to see what I built, what broke, and what I learned.",
-  // Shown at the top of the Story page (this used to be the home page intro)
-  about: [
-    "I love building things, taking risks and travelling. I enjoy long walks, good food and reading books.",
-    "I've been fired 3–4 times, closed two startups and lost big clients. I'm still here, still building. It's all on this site, the good and the bad, in case it helps you.",
-  ],
-  railLabel: "Pick a version",
-  panelLabel: "Selected version",
-  chapterWord: "CHAPTER",
-  of: "OF",
-  older: "← Older",
-  newer: "Newer →",
-  labels: {
-    normal: {
-      one: "WHAT I BUILT",
-      two: "WHAT BROKE",
-      three: "WHAT I LEARNED",
-    },
-    current: {
-      one: "WHAT I'M BUILDING",
-      two: "WHAT'S NEXT",
-    },
+export const myStory = {
+  metaTitle: "My story",
+  metaDescription:
+    "Four companies, a very low stretch, a mud house in Rajasthan and three months at −10°C in Leh. This is how I ended up walking founders through Indiranagar.",
+
+  hero: {
+    tag: "MY STORY",
+    titleStart: "The long way ",
+    titleEm: "round.",
+    sub: "Four companies, a very low stretch, a mud house in Rajasthan and three months at −10°C in Leh. This is how I ended up walking founders through Indiranagar.",
+    photo: {
+      src: "/images/puppy-hold.jpg",
+      alt: "Vishal holding a puppy in a mountain village",
+      width: 958,
+      height: 1280,
+      ratio: "4/5",
+      position: "center 30%",
+    } as Photo,
+    wide: {
+      src: "/images/trek-dog.jpg",
+      alt: "Vishal crouching with a white dog on a rocky mountain ridge",
+      width: 1400,
+      height: 1051,
+      ratio: "16/9",
+      position: "center 78%",
+    } as Photo,
   },
-  chapters: [
+
+  sections: [
     {
-      year: "School",
-      years: "BEFORE 2017",
-      title: "The kid who asked too many questions",
-      builtLabel: "WHAT I LOVED",
-      built:
-        "A love for science, maths and English poems. Vicky sir made physics feel like magic.",
-      broke:
-        "It felt wrong from the start. By 11th class I knew it: all cramming, marks and govt jobs, no thinking. When I started my own companies, I fully understood how broken the education system is.",
-      learned:
-        "Ask questions, even if you look dumb. Understanding beats memorising.",
+      label: "First jobs",
+      tag: "2017 · FIRST JOBS",
+      title: "I started in marketing and learned to sell.",
+      paragraphs: [
+        "I studied computer science, then went into marketing in 2017. Over the next five years I worked at INTEGER Innovation, Xcelance Web Solutions, JungleWorks and Cyntra, on content, growth and campaigns.",
+        "At Cyntra I was Head of Growth and GTM. With a team of two, we built more than $500K in sales pipeline from enterprise clients, through events, outbound and account-based marketing. I worked on deals involving Reliance and Mirage Cinemas.",
+      ],
+      galleries: [
+        {
+          maxWidth: 360,
+          photos: [
+            {
+              src: "/images/expo.jpg",
+              alt: "Talking with people at a Cyntra stand at an expo",
+              width: 768,
+              height: 1024,
+              ratio: "1/1",
+              flex: "1 1 100%",
+              caption: "The expo where Reliance and Mirage Cinemas came in.",
+            },
+          ],
+        },
+      ],
     },
     {
-      year: "2017",
-      years: "2017–2022",
-      title: "7–8 marketing jobs",
-      built:
-        "I started as a content writer. Then I learned copywriting, SEO, content marketing and product marketing, one job at a time. I also brought in leads and worked on deals with Reliance and Mirage Cinemas for self-service kiosks. They didn't close, but I got close.",
-      broke:
-        "Got fired 3–4 times. Didn't get into Punjab Police and the income tax department. Lucky escape.",
-      learned:
-        "Jobs taught me one skill at a time. Startups teach you everything from zero: sales, building products, marketing. It's tough, it's breathtaking, and it's worth it. And getting fired is not the end. I still kept getting good jobs.",
+      label: "Healthshala",
+      tag: "2019 · HEALTHSHALA",
+      title: "I started with a nutrition certificate and a lot to prove.",
+      paragraphs: [
+        "I started Healthshala in 2019, my first real business, and got certified as a nutrition expert in 2020. I grew the blog to 17,000 visits a month, from the US and India.",
+        "Then we started training people online, for fat loss and weight gain. I ran the marketing behind the scenes and did the training out front, both at once. It went on like that for a while.",
+        "Then I realised I was close to depression. I got out of the business in 2021 and went travelling alone.",
+      ],
     },
     {
-      year: "2019",
-      years: "2019–2021",
-      title: "Healthshala and nutrition",
-      built:
-        "A fitness blog that grew to 17k visitors a month. I got certified in nutrition, then joined TakeCharge and helped people lose or gain weight with diet and workouts.",
-      broke:
-        "The pressure got to me. I lost hope, stopped writing, and walked away from everything.",
-      learned:
-        "You don't need a degree. A certificate and real experience were enough to help people.",
+      label: "Travel",
+      tag: "HIMACHAL, SPITI, LADAKH",
+      title: "I left, alone, on purpose.",
+      paragraphs: [
+        "I travelled solo through Himachal and Jammu & Kashmir: Manali, Spiti, Leh. I took the bus from Manali to Spiti on one of the hardest roads I've seen.",
+        "No team, no clients, no dashboard. Just a bag, a lot of mountains and strangers who became friends.",
+      ],
+      galleries: [
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/spiti-river.jpg",
+              alt: "Vishal in a cap and sunglasses looking over a river valley under storm clouds",
+              width: 1166,
+              height: 1400,
+              ratio: "3/4",
+              flex: "2 1 360px",
+            },
+            {
+              src: "/images/trip-group.jpg",
+              alt: "A group of travellers posing in the mountains",
+              width: 1400,
+              height: 1050,
+              ratio: "4/3",
+              flex: "2 1 360px",
+            },
+            {
+              src: "/images/trip-sunset.jpg",
+              alt: "Vishal at sunset on a hillside",
+              width: 960,
+              height: 1280,
+              ratio: "3/4",
+              flex: "1 1 200px",
+            },
+            {
+              src: "/images/trip-autumn.jpg",
+              alt: "Vishal on a path lined with autumn trees",
+              width: 933,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 200px",
+            },
+          ],
+        },
+      ],
     },
     {
-      year: "2021",
-      years: "2021–2022",
-      title: "Solo travel, and starting over",
-      built:
-        "Travelled solo, volunteered with an NGO, freelanced, and worked 2 remote jobs at the same time.",
-      broke:
-        "Went vegan for 2 years without doing it right. My health paid for it.",
-      learned:
-        "Travel taught me more than 12 years of school, 4 years of college and every job did.",
+      label: "Paragliding",
+      tag: "BIR",
+      title: "I jumped off a mountain in Bir.",
+      paragraphs: [
+        "I went paragliding in Bir. Tandem, strapped to a stranger, a selfie stick in my hand and a valley underneath.",
+        "I'd spent a long stretch afraid of what I'd built. Leaving the ground was a good way to stop.",
+      ],
+      galleries: [
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/paraglide-1.jpg",
+              alt: "Vishal paragliding in tandem, waving, above forested hills",
+              width: 977,
+              height: 738,
+              ratio: "4/3",
+              flex: "2 1 360px",
+            },
+            {
+              src: "/images/paraglide-2.jpg",
+              alt: "Vishal paragliding in tandem over green hills",
+              width: 977,
+              height: 738,
+              ratio: "4/3",
+              flex: "1 1 240px",
+            },
+            {
+              src: "/images/paraglide-3.jpg",
+              alt: "Vishal paragliding above a valley town",
+              width: 976,
+              height: 738,
+              ratio: "4/3",
+              flex: "1 1 240px",
+            },
+          ],
+        },
+      ],
     },
     {
-      year: "2023",
-      years: "2023",
-      title: "Jivit and Scrap AI, Goa",
-      built:
-        "Jivit, a floor cleaner made from fruit waste. Then Scrap AI, a kabadiwala business. Both got some early traction.",
-      broke:
-        "A co-founder fight ended Jivit. With Scrap AI, we ran out of money and had to go home.",
-      learned:
-        "Pick your co-founder very carefully. Operations is really hard. And my time in Goa with build3 is what led me to start Boring Monkee.",
+      label: "Hostels",
+      tag: "HOSTELS AND FRONT DESKS",
+      title: "I worked hostels and met half the world.",
+      paragraphs: [
+        "I volunteered at hostels, did front-office work, washed the dishes and hosted travellers from all over the world.",
+        "That's how I started building a network, one conversation at a time, with people who had nothing to gain from being nice to me.",
+      ],
+      galleries: [
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/hostel-dishes.jpg",
+              alt: "Vishal washing a plate in a hostel kitchen",
+              width: 1400,
+              height: 787,
+              ratio: "16/9",
+              flex: "2 1 360px",
+            },
+            {
+              src: "/images/hostel-selfie.jpg",
+              alt: "A big group selfie with fellow travellers",
+              width: 1080,
+              height: 828,
+              ratio: "4/3",
+              flex: "1 1 240px",
+            },
+          ],
+        },
+      ],
     },
     {
-      year: "2024",
-      years: "2024–NOW",
-      title: "Boring Monkee",
-      built:
-        "A content agency. Solo to a 9-person remote team. Clients in India, the US and Canada. Close to ₹1 Cr a year.",
-      broke:
-        "Chased fame in India. Lost 3 big clients, one cheated us. Revenue fell from ₹5–7L to ₹2–3L a month.",
-      learned:
-        "I built a good business but not a sales machine. Don't rely only on referrals.",
+      label: "Leh",
+      tag: "LEH, LADAKH",
+      title: "Three months in Leh at −10°C.",
+      paragraphs: [
+        "In Leh, a US company hired me. I stayed three months, in −10°C, working from a town at the top of the world.",
+        "I saw snow for the first time in my life there.",
+        "Leh taught me how humble you should be, whatever your background. In those months I spoke to hundreds of people from North America, Europe and everywhere else, and it changed my perspective.",
+      ],
+      galleries: [
+        {
+          maxWidth: 640,
+          photos: [
+            {
+              src: "/images/leh-snow.jpg",
+              alt: "Vishal looking up as snow falls, prayer flags behind him",
+              width: 738,
+              height: 1306,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+            {
+              src: "/images/leh-night.jpg",
+              alt: "A traveller dancing in a warm wooden cafe at night",
+              width: 738,
+              height: 1306,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+            {
+              src: "/images/leh-street.jpg",
+              alt: "Vishal standing in a mountain town street under prayer flags",
+              width: 960,
+              height: 1280,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+          ],
+        },
+      ],
     },
     {
-      year: "2026",
-      years: "2026–NOW",
-      title: "Sparrwo",
-      current: true,
-      built:
-        "An AI visibility platform for B2B and professional service businesses. It helps them show up on ChatGPT, Gemini, Claude and Perplexity. 2 clients, and partners in Dubai, Canada and India.",
-      broke:
-        "Putting most of my time here now. Help more businesses get found on AI, and grow it into a ₹5–10 Cr a year company in the next 2–3 years.",
-      learned: "",
+      label: "Animals",
+      tag: "PEEPAL FARM",
+      title: "Rescuing animals, and a vegan stretch.",
+      paragraphs: [
+        "I volunteered with Peepal Farm, helping rescue animals. I was vegan for two years. In 2022 I tried kombucha for the first time.",
+        "Peepal Farm taught me how to love animals and care for them.",
+        "I also sold for them on the streets of Dharamshala: about ₹7K in a single day.",
+        "Somewhere in all this walking and volunteering, I started reading about sustainability and climate change.",
+      ],
+      galleries: [
+        {
+          maxWidth: 640,
+          photos: [
+            {
+              src: "/images/peepal-stall.jpg",
+              alt: "Vishal at a Peepal Farm stall with kombucha and peanut butter",
+              width: 1284,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 200px",
+            },
+          ],
+        },
+      ],
     },
-  ] satisfies Chapter[],
+    {
+      label: "Mud house",
+      tag: "JAIPUR, RAJASTHAN",
+      title: "A house of earth, built in 15 days.",
+      paragraphs: [
+        {
+          before: "I volunteered at ",
+          link: { text: "Vinyasa Earth", href: "https://www.vinyasa.earth/" },
+          after:
+            ", where we built an earthbag dome house in 15 days. Good people, our own hands, and a lot of time close to nature. It's one of the best things I've done.",
+        },
+        "It taught me sustainable living, and how to build a community.",
+      ],
+      galleries: [
+        {
+          maxWidth: 640,
+          photos: [
+            {
+              src: "/images/mud-house-1.jpg",
+              alt: "Digging clay by hand for the earthbag house",
+              width: 720,
+              height: 1280,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+            {
+              src: "/images/mud-house-2.jpg",
+              alt: "The earthbag dome walls taking shape",
+              width: 787,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+            {
+              src: "/images/mud-house-3.jpg",
+              alt: "The volunteer team sitting on top of the finished walls",
+              width: 823,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 180px",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Jivit",
+      tag: "GOA · JIVIT",
+      title: "The one that didn't work.",
+      paragraphs: [
+        "Leh, Peepal Farm and the mud house, put together, made me want to start up again and do something big. On the road I'd also started reading about sustainability and climate change. That became Jivit, an eco floor cleaner I started in Goa.",
+        "We sold to businesses in Goa and Gurgaon. In total, about ₹45K in sales.",
+        "We were accepted into an investor incubation programme, and I was close to getting funded. It didn't come through, and one of the reasons was a conflict with my co-founder. I closed it.",
+      ],
+      pull: "Next time, I'd pick a co-founder whose skills complement mine.",
+      galleries: [
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/pitching-goa.jpg",
+              alt: "Pitching to investors in a thatched-roof space in Goa",
+              width: 1400,
+              height: 1400,
+              ratio: "4/3",
+              flex: "1 1 340px",
+              caption: "Pitching to investors in Goa.",
+            },
+            {
+              src: "/images/founders-lawn.jpg",
+              alt: "A group of founders posing on a lawn",
+              width: 1400,
+              height: 936,
+              ratio: "4/3",
+              flex: "1 1 340px",
+              caption: "All the founders, relaxing after pitching day.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "What did not work",
+      tag: "THE FAILURES",
+      title: "What didn't work.",
+      paragraphs: [],
+      failures: [
+        {
+          name: "Healthshala",
+          text: "A health blog that grew to 17K visits a month, then online training. I ran the marketing and the training myself, got close to depression and stopped it in 2021.",
+        },
+        {
+          name: "Jivit",
+          text: "An eco floor cleaner sold to businesses in Goa and Gurgaon, about ₹45K in total sales. Funding didn't come, and a conflict with my co-founder finished it.",
+        },
+        {
+          name: "Scrap AI",
+          text: "An MVP for AI-enabled waste traceability and compliance, built in Goa in 2023. We ran it for three months and shut it down when we ran out of money and resources.",
+        },
+      ],
+      afterList:
+        "Looking back, each time I ran out of something I hadn't planned for: my own energy, a working partnership, or money.",
+    },
+    {
+      label: "Boring Monkee",
+      tag: "BORING MONKEE",
+      title: "From a Slack message to my first client.",
+      paragraphs: [
+        "My first client at Boring Monkee came from Slack. In nine months we grew that founder's revenue from $500 to $24K a month, with organic and paid media, at 3x ROAS.",
+        "Since then the agency has grown from just me to nine full-time people, reached close to $100K in revenue by year three, and built $4–5M in sales pipeline for clients.",
+        "Before the agency, in 2021, I worked with a small team through Inside IIM on a two-month South India SEO strategy for Domex, a Hindustan Unilever brand.",
+        "Now I'm building Sparrwo, where one video won three clients.",
+      ],
+      galleries: [
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/first-days-poster.jpg",
+              alt: "Vishal at a desk with a laptop and a Boring Monkee poster",
+              width: 647,
+              height: 1400,
+              ratio: "4/3",
+              position: "center 65%",
+              flex: "2 1 360px",
+              caption: "The first days of Boring Monkee, from my village in Punjab.",
+            },
+            {
+              src: "/images/night-work.jpg",
+              alt: "Working late at a table full of laptops",
+              width: 787,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 200px",
+            },
+          ],
+        },
+        {
+          maxWidth: 760,
+          photos: [
+            {
+              src: "/images/team-selfie.jpg",
+              alt: "A team selfie with peace signs",
+              width: 1400,
+              height: 1050,
+              ratio: "4/3",
+              flex: "1 1 360px",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Why I walk",
+      tag: "TODAY",
+      title: "I like walking, so I made it my job.",
+      paragraphs: [
+        "Founder Walks is one hour, one problem, one cafe in Indiranagar. I've been where you are, more than once, and I'll tell you what I see.",
+      ],
+      galleries: [
+        {
+          maxWidth: 300,
+          photos: [
+            {
+              src: "/images/today-standing.jpg",
+              alt: "Vishal standing in front of a street-art wall",
+              width: 1050,
+              height: 1400,
+              ratio: "3/4",
+              flex: "1 1 260px",
+            },
+          ],
+        },
+      ],
+      last: true,
+    },
+  ] as StorySection[],
+};
+
+/* ---------------------------------- BLOG ---------------------------------- */
+/* Posts live in content/posts. See content/posts/README.md.                   */
+
+export const blog = {
+  metaTitle: "Writing",
+  metaDescription:
+    "The real numbers, the playbooks and the mistakes, from my agency, my startups and my clients' growth. No theory, no fluff.",
+  title: "Writing",
+  back: "← Writing",
 };
 
 /* -------------------------------- FREE STUFF ------------------------------- */
@@ -647,21 +1030,3 @@ export const howIWork = {
   ],
 };
 
-/* ---------------------------------- WRITING -------------------------------- */
-
-export const writing = {
-  eyebrow: "04 / WRITING",
-  title: "Things I write.",
-  intro: "Blogs and quick thoughts. Pick a topic.",
-  thoughtLabel: "This week's thought",
-  thoughtHeading: "THIS WEEK'S THOUGHT",
-  thought: "“Do what your second voice says. Take calculated risks. You'll be happy.”",
-  thoughtDate: "OCTOBER 2026",
-  filterLabel: "Filter by topic",
-  topics: ["All", "Business", "Building with AI", "Life"],
-  postsLabel: "Posts",
-  empty: "First post coming soon.",
-  emptyTopic: "No posts in this topic yet.",
-  backToWriting: "← All writing",
-  minRead: "min read",
-};

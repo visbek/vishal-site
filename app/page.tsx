@@ -1,337 +1,200 @@
-import Image from "next/image";
 import Link from "next/link";
-import Header from "@/components/Header";
-import Contact from "@/components/Contact";
-import { site, walks } from "@/content/site";
+import Shell from "@/components/fw/Shell";
+import ApplyLink from "@/components/fw/ApplyLink";
+import Photo, { Gallery } from "@/components/fw/Photo";
+import { RouteLine, RouteStop, Prose, Pull, Tag } from "@/components/fw/Route";
+import { walks } from "@/content/site";
 import { homeMetadata } from "@/lib/seo";
 
 export const metadata = homeMetadata;
 
-const filled = (v?: string) => typeof v === "string" && v.trim() !== "";
-const isExternal = (href: string) => /^https?:\/\//.test(href);
+// Borders between the four numbers: stacked on phones, 2×2 on tablets, one row on desktop.
+const statBorders = [
+  "lg:pr-6",
+  "border-t border-hair sm:border-t-0 sm:border-l sm:pl-6 lg:px-6",
+  "border-t border-hair lg:border-t-0 lg:border-l lg:px-6",
+  "border-t border-hair sm:border-l sm:pl-6 lg:border-t-0 lg:pl-6",
+];
 
-// Goes to the booking link when one is set, otherwise to the contact block on this page.
-function BookButton() {
-  const href = filled(walks.bookingUrl) ? walks.bookingUrl.trim() : "#contact";
-  const external = isExternal(href);
+export default function Home() {
+  const { hero, problem, who, behind, how, plan, price, forWho } = walks;
   return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex min-h-[52px] items-center justify-center self-stretch rounded-[14px] bg-accent px-7 text-base font-bold text-white no-underline hover:text-white md:self-start"
-    >
-      {walks.bookButton}
-    </a>
-  );
-}
-
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="m-0 text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] md:text-[28px]">
-      {children}
-    </h2>
-  );
-}
-
-export default function HomePage() {
-  const proof = walks.proof.filter((p) => p.show);
-  const showProof = proof.length > 0 || filled(walks.video);
-  const showPrice = filled(walks.price) || filled(walks.guarantee);
-  const hasPhoto = filled(walks.photo);
-
-  return (
-    <>
-      <Header current="/" />
-      <main className="mx-auto flex max-w-[1120px] flex-col gap-12 px-[18px] pb-8 pt-8 md:gap-16 md:px-5 md:pb-12 md:pt-16">
-        {/* 1. Hero */}
-        <section
-          aria-label="Intro"
-          className="flex flex-col gap-8 md:flex-row md:flex-wrap md:items-center md:gap-12"
-        >
-          <div className="flex flex-col gap-[18px] md:flex-[1_1_540px] md:gap-6">
-            <span className="flex items-center gap-2 self-start rounded-full border border-line px-3 py-[6px] text-[11px] font-semibold tracking-[0.04em] text-muted md:text-xs md:font-medium">
-              <span className="h-[7px] w-[7px] flex-none rounded-full bg-accent" />
-              {walks.tag}
-            </span>
-            <h1 className="m-0 max-w-[760px] text-[38px] font-extrabold leading-[1.02] tracking-[-0.035em] md:text-[64px] md:leading-[0.98]">
-              {walks.title}
-            </h1>
-            <p className="m-0 text-[17px] leading-[1.55] text-body md:max-w-[620px] md:text-xl">{walks.sub}</p>
-            <div className="flex flex-col gap-3">
-              <BookButton />
-              <p className="m-0 text-sm text-muted">{walks.note}</p>
-            </div>
+    <Shell variant="home">
+      <section aria-label="Intro" className="flex flex-wrap items-center gap-12 pb-12 pt-12 md:pb-16 md:pt-[72px]">
+        <div className="flex flex-[1_1_480px] flex-col gap-[26px]">
+          <Tag tone="stone">{hero.tag}</Tag>
+          <h1 className="m-0 font-serif text-[48px] font-normal leading-none tracking-[-0.02em] sm:text-[60px] lg:text-[76px]">
+            {hero.titleStart}
+            <em className="italic text-red">{hero.titleEm}</em>
+            {hero.titleEnd}
+          </h1>
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-copy md:text-[19px]">{hero.sub}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-[14px]">
+            <ApplyLink size="hero" />
+            <span className="max-w-[260px] text-sm leading-[1.5] text-stone">{hero.note}</span>
           </div>
-          {hasPhoto && (
-            <div className="relative h-[360px] w-full overflow-hidden rounded-3xl bg-soft md:h-[380px] md:w-[320px] md:flex-[0_1_320px] md:rounded-[28px]">
-              <Image
-                src={walks.photo}
-                alt={walks.photoAlt}
-                fill
-                priority
-                sizes="(min-width: 768px) 320px, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
-          )}
-        </section>
+        </div>
+        <div className="mx-auto flex w-full max-w-[380px] flex-[0_1_380px] flex-col gap-[10px]">
+          <Photo photo={hero.photo} rowWidth={380} preload />
+          <span className="text-[13px] text-stone">{hero.photoCaption}</span>
+        </div>
+      </section>
 
-        {/* 2. Proof strip */}
-        <section aria-label={walks.statsLabel}>
-          <ul className="m-0 grid list-none grid-cols-2 gap-[10px] p-0 md:grid-cols-4 md:gap-[14px]">
-            {walks.stats.map((s) => (
-              <li
-                key={s.label}
-                className="flex flex-col gap-1 rounded-[18px] border border-line bg-soft px-4 py-4 md:rounded-[22px] md:px-5 md:py-5"
-              >
-                <span className="text-[22px] font-extrabold leading-[1.1] tracking-[-0.02em] text-accent md:text-[28px]">
-                  {s.value}
-                </span>
-                <span className="text-sm leading-[1.4] text-body">{s.label}</span>
-              </li>
+      <section
+        aria-label={walks.statsLabel}
+        className="grid grid-cols-1 border-b border-t border-b-hair border-t-coal sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {walks.stats.map((s, i) => (
+          <div key={s.value} className={`flex flex-col gap-2 py-6 md:py-7 ${statBorders[i]}`}>
+            <span className="font-serif text-[38px] leading-none md:text-[44px]">{s.value}</span>
+            <span className="text-sm leading-[1.5] text-copy">{s.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <RouteLine>
+        <RouteStop label={problem.label} tag={problem.tag} title={problem.title}>
+          <Prose>
+            {problem.paragraphs.map((p) => (
+              <p key={p} className="m-0">
+                {p}
+              </p>
             ))}
-          </ul>
-        </section>
+            <Pull>{problem.pull}</Pull>
+          </Prose>
+        </RouteStop>
 
-        {/* 3. Topics */}
-        <section aria-label={walks.topicsHeading} className="flex flex-col gap-4">
-          <SectionHeading>{walks.topicsHeading}</SectionHeading>
-          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-            {walks.topics.map((t) => (
-              <li
-                key={t}
-                className="rounded-full border border-line px-[14px] py-[9px] text-sm font-medium md:px-4 md:py-[10px] md:text-[15px]"
-              >
-                {t}
-              </li>
+        <RouteStop label={who.label} tag={who.tag} title={who.title}>
+          <Prose>
+            {who.paragraphs.map((p) => (
+              <p key={p} className="m-0">
+                {p}
+              </p>
             ))}
-          </ul>
-        </section>
-
-        {/* 4. Steps */}
-        <section aria-label={walks.stepsHeading} className="flex flex-col gap-4">
-          <SectionHeading>{walks.stepsHeading}</SectionHeading>
-          <ol className="m-0 grid list-none gap-[10px] p-0 md:grid-cols-4 md:gap-[14px]">
-            {walks.steps.map((step, i) => (
-              <li
-                key={step}
-                className="flex flex-col gap-3 rounded-[22px] border border-line bg-white p-5 md:p-6"
+          </Prose>
+          <figure className="m-0 flex w-full max-w-[340px] flex-col gap-[10px]">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={who.video.poster}
+              src={who.video.src}
+              width={720}
+              height={1280}
+              className="block aspect-[9/16] h-auto w-full rounded-[6px] bg-coal object-cover"
+            />
+            <figcaption className="text-sm leading-[1.5] text-stone">{who.video.caption}</figcaption>
+          </figure>
+          {who.quotes.map((q) => (
+            <figure key={q.by} className="m-0 flex max-w-[600px] flex-col gap-[10px] border-l-[3px] border-coal pl-5">
+              <blockquote
+                className={`m-0 font-serif ${
+                  q.size === "large"
+                    ? "text-2xl leading-[1.3] md:text-[28px]"
+                    : "text-[22px] leading-[1.35] md:text-2xl"
+                }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[15px] font-bold text-white">
+                {q.text}
+              </blockquote>
+              <figcaption className="text-sm text-stone">{q.by}</figcaption>
+            </figure>
+          ))}
+          <div className="flex max-w-[640px] flex-col gap-3">
+            <Tag tone="stone">{who.clientsTag}</Tag>
+            <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[17px] font-medium">
+              {who.clients.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+          <Link
+            href="/my-story"
+            className="self-start text-base font-semibold text-coal underline decoration-red underline-offset-4"
+          >
+            {who.storyLink}
+          </Link>
+        </RouteStop>
+
+        <RouteStop label={behind.label} tag={behind.tag} title={behind.title}>
+          <p className="m-0 max-w-[600px] text-[17px] leading-[1.7] text-copy md:text-lg">{behind.intro}</p>
+          <Gallery photos={behind.photos} maxWidth={760} />
+        </RouteStop>
+
+        <RouteStop id="how" label={how.label} tag={how.tag} title={how.title}>
+          <p className="m-0 max-w-[600px] text-[17px] leading-[1.7] text-copy md:text-lg">{how.intro}</p>
+          <ol className="m-0 mt-[10px] flex max-w-[640px] list-none flex-col p-0">
+            {how.steps.map((s, i) => (
+              <li
+                key={s.title}
+                className={`flex gap-5 border-t border-hair py-[22px] ${i === how.steps.length - 1 ? "border-b" : ""}`}
+              >
+                <span aria-hidden="true" className="flex-[0_0_28px] font-serif text-[34px] leading-none text-red">
                   {i + 1}
                 </span>
-                <span className="text-base font-semibold leading-[1.45] md:text-[17px]">{step}</span>
+                <div className="flex flex-col gap-[6px]">
+                  <span className="text-lg font-semibold">{s.title}</span>
+                  <span className="text-[17px] leading-[1.6] text-copy">{s.text}</span>
+                </div>
               </li>
             ))}
           </ol>
-        </section>
+        </RouteStop>
 
-        {/* 4b. What you get after (hidden if empty) */}
-        {walks.roadmap.length > 0 && (
-          <section
-            aria-label={walks.roadmapHeading}
-            className="flex flex-col gap-4 rounded-[22px] border border-line bg-soft px-5 py-6 md:rounded-[28px] md:px-8 md:py-8"
-          >
-            <SectionHeading>{walks.roadmapHeading}</SectionHeading>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0 md:grid md:grid-cols-2 md:gap-x-8">
-              {walks.roadmap.map((t) => (
-                <li key={t} className="flex items-start gap-3 text-[15px] leading-[1.5] md:text-base">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-full bg-good-bg text-[13px] font-bold text-good-fg"
-                  >
-                    ✓
-                  </span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            {filled(walks.roadmapNote) && (
-              <p className="m-0 text-[15px] leading-[1.55] text-body md:max-w-[760px] md:text-base">
-                {walks.roadmapNote}
-              </p>
-            )}
-          </section>
-        )}
-
-        {/* 5. What I won't do */}
-        <section
-          aria-label={walks.wontHeading}
-          className="flex flex-col gap-3 rounded-[22px] border border-line bg-soft px-5 py-6 md:rounded-[28px] md:px-8 md:py-8"
-        >
-          <SectionHeading>{walks.wontHeading}</SectionHeading>
-          <p className="m-0 text-[17px] leading-[1.55] text-body md:max-w-[760px] md:text-lg">{walks.wont}</p>
-        </section>
-
-        {/* 6. Who this is for / not for */}
-        <section aria-label={walks.forHeading} className="grid gap-[10px] md:grid-cols-2 md:gap-[14px]">
-          {[
-            { heading: walks.forHeading, items: walks.forList, good: true },
-            { heading: walks.notForHeading, items: walks.notForList, good: false },
-          ].map((col) => (
-            <div
-              key={col.heading}
-              className="flex flex-col gap-4 rounded-[22px] border border-line bg-white p-5 md:rounded-[28px] md:p-7"
-            >
-              <h2 className="m-0 text-xl font-extrabold tracking-[-0.02em] md:text-[24px]">{col.heading}</h2>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                {col.items.map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-[15px] leading-[1.5] md:text-base">
-                    <span
-                      aria-hidden="true"
-                      className={`mt-[1px] flex h-6 w-6 flex-none items-center justify-center rounded-full text-[13px] font-bold ${
-                        col.good ? "bg-good-bg text-good-fg" : "bg-bad-bg text-bad-fg"
-                      }`}
-                    >
-                      {col.good ? "✓" : "×"}
-                    </span>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        {/* 7. What I've built */}
-        <section aria-label={walks.builtHeading} className="flex flex-col gap-4">
-          <SectionHeading>{walks.builtHeading}</SectionHeading>
-          <ul className="m-0 grid list-none gap-[10px] p-0 md:grid-cols-2 md:gap-[14px]">
-            {walks.built.map((b) => (
-              <li key={b.name}>
-                <Link
-                  href="/my-story"
-                  className="door flex h-full flex-col gap-1 rounded-[22px] border border-line bg-soft px-5 py-[18px] no-underline md:px-6 md:py-5"
-                >
-                  <span className="text-lg font-bold tracking-[-0.01em] md:text-xl">{b.name}</span>
-                  <span className="text-[15px] leading-[1.5] text-body">{b.line}</span>
-                </Link>
+        <RouteStop label={plan.label} tag={plan.tag} title={plan.title}>
+          <p className="m-0 max-w-[600px] text-[17px] leading-[1.7] text-copy md:text-lg">{plan.intro}</p>
+          <ul className="m-0 mt-[6px] flex max-w-[560px] list-none flex-col p-0 text-[17px] md:text-lg">
+            {plan.items.map((item, i) => (
+              <li
+                key={item}
+                className={`flex gap-[14px] border-t border-hair py-[14px] ${i === plan.items.length - 1 ? "border-b" : ""}`}
+              >
+                <span aria-hidden="true" className="text-red">
+                  —
+                </span>
+                {item}
               </li>
             ))}
           </ul>
-          <Link href="/my-story" className="flex min-h-11 items-center self-start font-semibold text-accent">
-            {walks.builtLink}
-          </Link>
-        </section>
+          <Pull>{plan.pull}</Pull>
+        </RouteStop>
 
-        {/* 8. Work and proof (hidden until there is something to show) */}
-        {showProof && (
-          <section aria-label={walks.proofHeading} className="flex flex-col gap-4">
-            <SectionHeading>{walks.proofHeading}</SectionHeading>
-            {proof.length > 0 && (
-              <ul className="m-0 grid list-none gap-[10px] p-0 md:grid-cols-2 md:gap-[14px]">
-                {proof.map((p) => {
-                  const body = (
-                    <>
-                      {filled(p.image) && (
-                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-soft">
-                          <Image src={p.image!} alt={p.title} fill sizes="(min-width: 768px) 540px, 100vw" className="object-cover" />
-                        </div>
-                      )}
-                      <span className="text-lg font-bold md:text-xl">{p.title}</span>
-                      <span className="text-[15px] leading-[1.5] text-body">{p.line}</span>
-                      {filled(p.quote) && (
-                        <blockquote className="m-0 border-l-[3px] border-accent pl-3 text-[15px] italic leading-[1.5] text-body">
-                          {p.quote}
-                        </blockquote>
-                      )}
-                    </>
-                  );
-                  const card = "flex h-full flex-col gap-3 rounded-[22px] border border-line bg-white p-5 md:p-6";
-                  return (
-                    <li key={p.title}>
-                      {filled(p.link) ? (
-                        <a href={p.link} target="_blank" rel="noopener noreferrer" className={`res ${card} no-underline`}>
-                          {body}
-                        </a>
-                      ) : (
-                        <div className={card}>{body}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {filled(walks.video) && (
-              <a
-                href={walks.video}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-11 items-center self-start font-semibold text-accent"
-              >
-                {walks.videoLabel}
-              </a>
-            )}
-          </section>
-        )}
-
-        {/* 9. Safety and practical */}
-        <section aria-label={walks.practicalHeading} className="flex flex-col gap-3">
-          <SectionHeading>{walks.practicalHeading}</SectionHeading>
-          <p className="m-0 text-[17px] leading-[1.55] text-body md:max-w-[760px] md:text-lg">{walks.practical}</p>
-        </section>
-
-        {/* 9b. Booking and cancellation (hidden if empty) */}
-        {walks.policy.length > 0 && (
-          <section aria-label={walks.policyHeading} className="flex flex-col gap-4">
-            <SectionHeading>{walks.policyHeading}</SectionHeading>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {walks.policy.map((t) => (
-                <li
-                  key={t}
-                  className="rounded-[14px] border border-line bg-white px-4 py-[14px] text-[15px] leading-[1.5] md:rounded-2xl md:px-[18px] md:py-4 md:text-base"
-                >
-                  {t}
-                </li>
+        <RouteStop label={price.label} tag={price.tag} title={price.title}>
+          <div className="flex max-w-[560px] flex-col rounded-lg border border-coal bg-white">
+            <div className="flex flex-col gap-3 px-5 py-[22px] text-base md:px-[26px] md:text-[17px]">
+              {price.rows.map((r) => (
+                <div key={r.item} className="flex justify-between gap-4">
+                  <span>{r.item}</span>
+                  <span className="text-right text-stone">{r.detail}</span>
+                </div>
               ))}
-            </ul>
-          </section>
-        )}
-
-        {/* 10. Price and guarantee (hidden until filled in) */}
-        {showPrice && (
-          <section aria-label={walks.priceHeading} className="grid gap-[10px] md:grid-cols-2 md:gap-[14px]">
-            {filled(walks.price) && (
-              <div className="flex flex-col gap-2 rounded-[22px] border border-line bg-soft p-5 md:p-7">
-                <h2 className="m-0 text-xl font-extrabold tracking-[-0.02em] md:text-[24px]">{walks.priceHeading}</h2>
-                <p className="m-0 text-[17px] leading-[1.55] text-body">{walks.price}</p>
-              </div>
-            )}
-            {filled(walks.guarantee) && (
-              <div className="flex flex-col gap-2 rounded-[22px] border border-line bg-soft p-5 md:p-7">
-                <h2 className="m-0 text-xl font-extrabold tracking-[-0.02em] md:text-[24px]">
-                  {walks.guaranteeHeading}
-                </h2>
-                <p className="m-0 text-[17px] leading-[1.55] text-body">{walks.guarantee}</p>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* 11. FAQ */}
-        <section aria-label={walks.faqHeading} className="flex flex-col gap-4">
-          <SectionHeading>{walks.faqHeading}</SectionHeading>
-          <dl className="m-0 flex flex-col border-t border-line">
-            {walks.faq.map((f) => (
-              <div key={f.q} className="flex flex-col gap-1 border-b border-line py-4 md:flex-row md:gap-6 md:py-5">
-                <dt className="text-base font-bold md:w-[280px] md:flex-none md:text-[17px]">{f.q}</dt>
-                <dd className="m-0 text-[15px] leading-[1.5] text-body md:text-base">{f.a}</dd>
-              </div>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 border-t-2 border-dashed border-sand px-5 py-5 md:px-[26px]">
+              <span className="text-[15px] font-semibold tracking-[0.08em]">{price.totalLabel}</span>
+              <span className="font-serif text-[40px] leading-none md:text-[44px]">{price.amount}</span>
+            </div>
+            <div className="rounded-b-[6px] bg-coal px-5 py-[14px] text-[15px] text-paper md:px-[26px]">
+              {price.refund}
+            </div>
+          </div>
+          <Prose>
+            {price.paragraphs.map((p) => (
+              <p key={p} className="m-0">
+                {p}
+              </p>
             ))}
-          </dl>
-        </section>
+          </Prose>
+        </RouteStop>
 
-        {/* 12. Final button */}
-        <section aria-label={walks.bookButton} className="flex flex-col gap-3">
-          <BookButton />
-          <p className="m-0 text-sm text-muted">{walks.note}</p>
-        </section>
-
-        <div>
-          <Contact variant="home" />
-          <p className="m-0 mt-7 text-xs text-muted md:mt-6">{site.footer}</p>
-        </div>
-      </main>
-    </>
+        <RouteStop label={forWho.label} tag={forWho.tag} title={forWho.title} last>
+          <Prose>
+            {forWho.paragraphs.map((p) => (
+              <p key={p} className="m-0">
+                {p}
+              </p>
+            ))}
+          </Prose>
+        </RouteStop>
+      </RouteLine>
+    </Shell>
   );
 }
