@@ -174,7 +174,10 @@ export const walks = {
   faq: [
     { q: "Is it online?", a: "No. In person only." },
     { q: "How long is it?", a: "About an hour, including the coffee." },
-    { q: "What should I bring?", a: "Your problem in 3 lines, and your numbers if you have them." },
+    {
+      q: "What should I bring?",
+      a: "Nothing special. Just answer the 3 questions on the form and share your website and numbers if you have them.",
+    },
   ],
 };
 
