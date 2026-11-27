@@ -7,7 +7,7 @@ export const siteUrl = "https://www.vishalboring.com";
 export const defaultDescription = walks.metaDescription;
 
 export const ogImages = [
-  { url: "/vishal.jpg", width: 840, height: 1000, alt: "Vishal Thakur" },
+  { url: "/images/hero-smile.jpg", width: 1050, height: 1400, alt: "Vishal Thakur, smiling" },
 ];
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
